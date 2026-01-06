@@ -1,36 +1,40 @@
 @config "../tailwind.config.ts";
 @import "tailwindcss";
 
-
+/* Default theme (kan vara "agency" eller neutral) */
 :root {
-  /* Neutrals – varm sten / papper */
+  /* Neutrals */
   --background: 248 248 247;
-  /* mjuk off-white */
   --foreground: 32 35 40;
-  /* grafit, inte svart */
 
   --muted: 115 120 125;
-  /* sekundär text */
   --border: 225 227 229;
-  /* subtila linjer */
   --card: 255 255 255;
-  /* kort/ytor */
 
-  /* Brand – diskret, vuxen */
+  /* Brand */
   --primary: 54 83 87;
-  /* mörk blågrön (teal/graphite) */
   --accent: 74 78 83;
-  /* kall grå accent */
+
+  /* Layout */
+  --radius: 16px;
 }
 
-@theme {
-  --color-bg: rgb(var(--background));
-  --color-fg: rgb(var(--foreground));
+/* Preset: rörmokare / värme */
+:root[data-theme="plumbing"] {
+  /* Lite friskare, “teknisk/trygg” blå + varm grön */
+  --background: 249 250 251;
+  /* renare vit */
+  --foreground: 17 24 39;
+  /* slate-900-ish */
 
-  --color-muted: rgb(var(--muted));
-  --color-border: rgb(var(--border));
-  --color-card: rgb(var(--card));
+  --muted: 100 116 139;
+  /* slate-500-ish */
+  --border: 226 232 240;
+  /* slate-200-ish */
+  --card: 255 255 255;
 
-  --color-primary: rgb(var(--primary));
-  --color-accent: rgb(var(--accent));
+  --primary: 14 116 144;
+  /* cyan/teal-ish (trygg VVS) */
+  --accent: 34 197 94;
+  /* grön “energi” */
 }

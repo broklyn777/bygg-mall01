@@ -9,40 +9,42 @@ import {
   CardDescription,
 } from "@/components/ui/card";
 
-const SITE_URL = "https://media3d.example"; // byt sen
+// TODO: byt till import { site } from "@/lib/site"; och använd site.url när du vill
+const SITE_URL = "https://example.se"; // byt sen
 
-export const metadata: Metadata = {
-  title: "Media3d – Webbdesign & utveckling",
-  description:
-    "Media3d bygger snabba, eleganta webbplatser med fokus på design, SEO och prestanda.",
-  openGraph: {
-    title: "Media3d – Webbdesign & utveckling",
-    description:
-      "Snabba, eleganta webbplatser med fokus på design, SEO och prestanda.",
-    type: "website",
-    url: SITE_URL,
-  },
-};
+// Om du vill aktivera statisk metadata senare kan vi koppla den till lib/site.ts
+// export const metadata: Metadata = {
+//   title: "Rörmokare i [Stad] – Luft–vattenvärmepumpar & VVS",
+//   description:
+//     "Certifierad rörmokarfirma med specialitet inom luft–vattenvärmepumpar, VVS-arbeten och service för privatpersoner och företag.",
+//   openGraph: {
+//     title: "Rörmokare i [Stad] – Luft–vattenvärmepumpar & VVS",
+//     description:
+//       "Luft–vattenvärmepumpar, installation, service och VVS. Snabb återkoppling och tydliga priser.",
+//     type: "website",
+//     url: SITE_URL,
+//   },
+// };
 
 export default function Page() {
   const jsonLd = [
     {
       "@context": "https://schema.org",
       "@type": "Organization",
-      name: "Media3d",
+      name: "Rör & Värme AB",
       url: SITE_URL,
-      email: "hej@media3d.se",
+      email: "info@example.se",
       sameAs: [], // lägg sociala länkar senare
     },
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
-      name: "Media3d",
+      name: "Rör & Värme AB",
       url: SITE_URL,
       inLanguage: "sv-SE",
       publisher: {
         "@type": "Organization",
-        name: "Media3d",
+        name: "Rör & Värme AB",
         url: SITE_URL,
       },
     },
@@ -55,32 +57,34 @@ export default function Page() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* HERO */}
+      {/* HERO (CTA fixar vi senare) */}
       <section className="mx-auto max-w-6xl px-6 py-14 md:py-20">
-        <p className="inline-flex items-center rounded-full border border-fg/10 bg-bg/60 px-3 py-1 text-xs text-fg/70">
-          Media3d • Webbutveckling & design
+        <p className="inline-flex items-center rounded-full border border-border bg-bg/60 px-3 py-1 text-xs text-fg/70">
+          Rör & Värme • Luft–vattenvärmepumpar & VVS
         </p>
 
         <h1 className="mt-4 text-4xl font-semibold tracking-tight md:text-5xl">
-          Vi bygger snabba, eleganta webbplatser som konverterar.
+          Trygg installation & service av luft–vattenvärmepumpar.
         </h1>
 
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-fg/75">
-          Media3d hjälper företag med design, utveckling och innehåll. Tydlig
-          process, stabilt UI och fokus på prestanda.
+          Vi hjälper privatpersoner och företag med luft–vattenvärmepumpar,
+          VVS-installationer och löpande service. Tydlig återkoppling, noggrant
+          utfört och enkelt att komma i kontakt med oss.
         </p>
 
+        {/* Placeholder – vi sätter rätt hero + CTA senare */}
         <div className="mt-7 flex flex-wrap gap-3">
-          <Button size="lg">Boka möte</Button>
+          <Button size="lg">Begär offert</Button>
           <Link
-            href="/case"
+            href="/tjanster"
             className="inline-flex items-center rounded-xl border border-fg/15 px-5 py-3 text-sm font-medium text-fg hover:bg-fg/5"
           >
-            Se case →
+            Se tjänster →
           </Link>
           <Link
             href="/kontakt"
-            className="inline-flex items-center rounded-xl bg-primary/8 px-4 py-3 text-sm font-medium text-primary hover:bg-primary/12"
+            className="inline-flex items-center rounded-xl bg-primary/10 px-4 py-3 text-sm font-medium text-primary hover:bg-primary/15"
           >
             Kontakta oss →
           </Link>
@@ -89,15 +93,15 @@ export default function Page() {
         <div className="mt-8 flex flex-wrap gap-4 text-sm text-fg/70">
           <div className="flex items-center gap-2">
             <span className="h-2 w-2 rounded-full bg-accent" />
-            <span>Designsystem & UI</span>
+            <span>Luft–vattenvärmepumpar</span>
           </div>
           <div className="flex items-center gap-2">
             <span className="h-2 w-2 rounded-full bg-accent" />
-            <span>SEO & prestanda</span>
+            <span>Installation & service</span>
           </div>
           <div className="flex items-center gap-2">
             <span className="h-2 w-2 rounded-full bg-accent" />
-            <span>Next.js & skalbar kodbas</span>
+            <span>VVS-arbeten & felsökning</span>
           </div>
         </div>
       </section>
@@ -107,34 +111,42 @@ export default function Page() {
         <div className="grid gap-6 md:grid-cols-3">
           <Card>
             <CardHeader>
-              <CardTitle>Webbdesign</CardTitle>
-              <CardDescription>Struktur, typografi och känsla.</CardDescription>
+              <CardTitle>Luft–vattenvärmepumpar</CardTitle>
+              <CardDescription>
+                Rådgivning, installation och byte.
+              </CardDescription>
             </CardHeader>
             <CardContent className="text-sm text-fg/75">
-              Genomtänkta grids, tydlig hierarki och ett uttryck som känns
-              premium utan att bli trendigt.
+              Vi hjälper dig välja rätt lösning och ser till att installationen
+              blir korrekt, effektiv och snyggt utförd – från planering till
+              driftsättning.
             </CardContent>
           </Card>
 
           <Card>
             <CardHeader>
-              <CardTitle>Utveckling</CardTitle>
-              <CardDescription>Snabbt, stabilt, skalbart.</CardDescription>
+              <CardTitle>Service & underhåll</CardTitle>
+              <CardDescription>
+                Förebygg driftstopp och sänk energikostnaden.
+              </CardDescription>
             </CardHeader>
             <CardContent className="text-sm text-fg/75">
-              Next.js + komponentbaserat UI. Du får en kodbas som är lätt att
-              vidareutveckla och underhålla.
+              Regelbunden service ger stabilare drift och längre livslängd. Vi
+              går igenom systemet, kontrollerar funktion och åtgärdar slitage i
+              tid.
             </CardContent>
           </Card>
 
           <Card>
             <CardHeader>
-              <CardTitle>Innehåll & SEO</CardTitle>
-              <CardDescription>Synlighet och konvertering.</CardDescription>
+              <CardTitle>VVS & rörarbeten</CardTitle>
+              <CardDescription>
+                Installation, reparation och felsökning.
+              </CardDescription>
             </CardHeader>
             <CardContent className="text-sm text-fg/75">
-              Teknisk SEO, struktur och copy som gör att du laddar snabbt och
-              blir lättare att hitta.
+              Badrum, kök, blandare, läckage eller omdragning av rör – vi
+              hjälper dig snabbt vidare med ett tryggt och fackmässigt resultat.
             </CardContent>
           </Card>
         </div>
@@ -145,23 +157,24 @@ export default function Page() {
         <div className="rounded-2xl border border-fg/10 bg-primary/8 p-8">
           <div className="max-w-2xl">
             <h2 className="text-2xl font-semibold tracking-tight">
-              Vill du ha en snygg och snabb webbplats?
+              Vill du ha offert på luft–vattenvärmepump eller VVS?
             </h2>
             <p className="mt-2 text-fg/75">
-              Berätta kort vad du behöver, så återkommer vi med ett upplägg.
+              Beskriv kort vad du behöver hjälp med, så återkommer vi med ett
+              förslag på lösning och nästa steg.
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
               <Link
                 href="/kontakt"
                 className="inline-flex items-center rounded-xl bg-primary px-4 py-2 text-sm font-medium text-white hover:opacity-90"
               >
-                Kontakta Media3d →
+                Kontakta oss →
               </Link>
               <Link
-                href="/fargsystem"
+                href="/tjanster"
                 className="inline-flex items-center rounded-xl border border-fg/15 px-4 py-2 text-sm font-medium text-fg hover:bg-fg/5"
               >
-                Se tokens →
+                Se tjänster →
               </Link>
             </div>
           </div>

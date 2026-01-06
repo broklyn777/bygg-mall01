@@ -10,6 +10,11 @@ export default {
       colors: {
         bg: "rgb(var(--background) / <alpha-value>)",
         fg: "rgb(var(--foreground) / <alpha-value>)",
+
+        muted: "rgb(var(--muted) / <alpha-value>)",
+        border: "rgb(var(--border) / <alpha-value>)",
+        card: "rgb(var(--card) / <alpha-value>)",
+
         primary: "rgb(var(--primary) / <alpha-value>)",
         accent: "rgb(var(--accent) / <alpha-value>)",
       },

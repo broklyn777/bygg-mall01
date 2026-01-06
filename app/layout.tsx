@@ -25,7 +25,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="sv">
+    <html lang="sv" data-theme="plumbing">
       <body className="min-h-screen bg-bg text-fg antialiased flex flex-col">
         <Navbar />
         <main className="flex-1">{children}</main>

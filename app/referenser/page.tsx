@@ -13,9 +13,8 @@ import {
 } from "@/components/ui/card";
 
 export const metadata = makeMetadata({
-  title: "Case – tekniska översikter & projekt",
-  description:
-    "Projekt och exempel på hur Media3d bygger struktur, design och teknik i praktiken.",
+  title: "Projekt & Referenser",
+  description: "Projekt",
   path: "/case",
 });
 
@@ -23,10 +22,15 @@ export default function CasePage() {
   return (
     <main className="mx-auto max-w-6xl px-6 py-14">
       <header>
-        <h1 className="text-3xl font-semibold tracking-tight">Case</h1>
-        <p className="mt-2 max-w-2xl text-fg/70">
-          Projekt och experiment som visar hur vi jobbar med struktur, design
-          och SEO.
+        <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">
+          Referenser från utförda VVS-arbeten och värmepumpsinstallationer
+        </h1>
+
+        <p className="mt-4 max-w-2xl text-fg/70">
+          Här hittar du ett urval av uppdrag där vi har hjälpt privatpersoner
+          och företag med installation, service och underhåll av
+          luft–vattenvärmepumpar samt andra VVS-arbeten. Alla arbeten är utförda
+          med fokus på kvalitet, säkerhet och långsiktig funktion.
         </p>
       </header>
 
@@ -59,19 +63,8 @@ export default function CasePage() {
               <p className="text-sm text-fg/75 line-clamp-3">{c.excerpt}</p>
 
               <div className="mt-auto flex flex-wrap gap-3 pt-2">
-                {c.externalUrl ? (
-                  <a
-                    href={c.externalUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center rounded-xl bg-primary px-4 py-2 text-sm font-medium text-white hover:opacity-90"
-                  >
-                    Besök sajten →
-                  </a>
-                ) : null}
-
                 <Link
-                  href={`/case/${c.slug}`}
+                  href={`/referenser/${c.slug}`}
                   className="inline-flex items-center rounded-xl border border-fg/15 px-4 py-2 text-sm font-medium text-fg hover:bg-fg/5"
                 >
                   Teknisk översikt →

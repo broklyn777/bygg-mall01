@@ -1,8 +1,10 @@
 import Link from "next/link";
 
 const links = [
-  { href: "/case", label: "Case" },
-  { href: "/om", label: "Om" },
+  { href: "/", label: "Start" },
+  { href: "/tjanster", label: "Tjänster" },
+  { href: "/om-oss", label: "Om oss" },
+  { href: "/referenser", label: "Referenser" },
   { href: "/kontakt", label: "Kontakt" },
   { href: "/fargsystem", label: "Färgsystem" },
 ];
@@ -11,37 +13,38 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="mt-16 border-t border-fg/8 bg-bg">
+    <footer className="mt-16 border-t border-border bg-bg">
       <div className="mx-auto max-w-6xl px-6 py-12">
         <div className="grid gap-10 md:grid-cols-3">
           {/* Brand */}
           <div>
             <div className="flex items-center gap-2">
               <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-primary/10 text-primary font-semibold">
-                M
+                R
               </span>
               <div>
                 <div className="text-sm font-semibold tracking-tight">
-                  Media3d
+                  Rör &amp; Värme
                 </div>
                 <div className="text-xs text-fg/60">
-                  Webbdesign & utveckling
+                  Luft–vattenvärmepumpar &amp; VVS
                 </div>
               </div>
             </div>
 
             <p className="mt-4 max-w-sm text-sm text-fg/70">
-              Vi bygger snabba, eleganta webbplatser med tydliga tokens,
-              skalbart UI och fokus på prestanda.
+              Installation och service av luft–vattenvärmepumpar samt
+              VVS-arbeten för privatpersoner och företag. Tydlig återkoppling
+              och tryggt utfört.
             </p>
 
             <div className="mt-4 text-sm text-fg/70">
               <span className="text-fg/60">E-post:</span>{" "}
               <a
                 className="text-primary hover:underline"
-                href="mailto:hej@media3d.se"
+                href="mailto:info@example.se"
               >
-                hej@media3d.se
+                info@example.se
               </a>
             </div>
           </div>
@@ -66,10 +69,10 @@ export function Footer() {
           <div>
             <div className="text-sm font-semibold">Kontakt</div>
 
-            <div className="mt-4 rounded-2xl border border-fg/10 bg-primary/8 p-4">
-              <div className="text-sm font-medium">Redo att komma igång?</div>
+            <div className="mt-4 rounded-2xl border border-border bg-primary/10 p-4">
+              <div className="text-sm font-medium">Vill du ha offert?</div>
               <p className="mt-1 text-sm text-fg/70">
-                Skicka en rad så återkommer vi med ett upplägg.
+                Beskriv kort vad du behöver hjälp med, så återkommer vi snabbt.
               </p>
 
               <div className="mt-3">
@@ -84,17 +87,17 @@ export function Footer() {
 
             <div className="mt-4 flex items-center gap-2 text-xs text-fg/60">
               <span className="h-2 w-2 rounded-full bg-accent" />
-              <span>Byggt med Next.js + Tailwind</span>
+              <span>Luft–vattenvärme • VVS • Service</span>
             </div>
           </div>
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-10 flex flex-col gap-3 border-t border-fg/8 pt-6 text-sm text-fg/60 md:flex-row md:items-center md:justify-between">
-          <div>© {year} Media3d. Alla rättigheter förbehållna.</div>
+        <div className="mt-10 flex flex-col gap-3 border-t border-border pt-6 text-sm text-fg/60 md:flex-row md:items-center md:justify-between">
+          <div>© {year} Rör &amp; Värme. Alla rättigheter förbehållna.</div>
           <div className="flex gap-4">
             <Link href="/fargsystem" className="hover:text-fg">
-              Tokens
+              Färgsystem
             </Link>
             <a className="hover:text-fg" href="#">
               Integritet

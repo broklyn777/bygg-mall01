@@ -5,8 +5,7 @@ import type { Metadata } from "next";
 import { cases, getCaseBySlug } from "@/content/cases";
 
 const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
-  "https://media3d.vercel.app";
+  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") || "https://example.se";
 
 export function generateStaticParams() {
   return cases.map((c) => ({ slug: c.slug }));
@@ -22,20 +21,20 @@ export async function generateMetadata({
 
   if (!c) {
     return {
-      title: "Case saknas | Media3d",
+      title: "Referens saknas",
       robots: { index: false, follow: false },
     };
   }
 
-  const pageUrl = `${SITE_URL}/case/${c.slug}`;
+  const pageUrl = `${SITE_URL}/referenser/${c.slug}`;
   const ogUrl = c.ogImage ? `${SITE_URL}${c.ogImage}` : undefined;
 
   return {
-    title: `${c.title} – teknisk översikt`,
+    title: `${c.title} – referens`,
     description: c.excerpt,
     alternates: { canonical: pageUrl },
     openGraph: {
-      title: `${c.title} – teknisk översikt | Media3d`,
+      title: `${c.title} – referens`,
       description: c.excerpt,
       type: "article",
       url: pageUrl,
@@ -43,16 +42,10 @@ export async function generateMetadata({
         ? [{ url: ogUrl, width: 1200, height: 630, alt: c.title }]
         : undefined,
     },
-    twitter: {
-      card: "summary_large_image",
-      title: `${c.title} – teknisk översikt | Media3d`,
-      description: c.excerpt,
-      images: ogUrl ? [ogUrl] : undefined,
-    },
   };
 }
 
-export default async function CaseSlugPage({
+export default async function ReferensSlugPage({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -61,21 +54,21 @@ export default async function CaseSlugPage({
   const c = getCaseBySlug(slug);
   if (!c) return notFound();
 
-  const pageUrl = `${SITE_URL}/case/${c.slug}`;
+  const pageUrl = `${SITE_URL}/referenser/${c.slug}`;
 
   const creativeWork = {
     "@context": "https://schema.org",
     "@type": "CreativeWork",
     name: c.title,
     description: c.excerpt,
-    url: c.externalUrl,
+    url: pageUrl,
     inLanguage: "sv-SE",
-    creator: { "@type": "Organization", name: "Media3d", url: SITE_URL },
+    creator: { "@type": "Organization", name: "Företaget", url: SITE_URL },
     about: c.about ?? [],
     isPartOf: {
       "@type": "CollectionPage",
-      name: "Media3d Case",
-      url: `${SITE_URL}/case`,
+      name: "Referenser",
+      url: `${SITE_URL}/referenser`,
     },
   };
 
@@ -87,13 +80,13 @@ export default async function CaseSlugPage({
       {
         "@type": "ListItem",
         position: 2,
-        name: "Case",
-        item: `${SITE_URL}/case`,
+        name: "Referenser",
+        item: `${SITE_URL}/referenser`,
       },
       {
         "@type": "ListItem",
         position: 3,
-        name: `${c.title} – teknisk översikt`,
+        name: `${c.title} – referens`,
         item: pageUrl,
       },
     ],
@@ -110,25 +103,25 @@ export default async function CaseSlugPage({
 
       <header>
         <p className="text-sm text-fg/70">
-          <Link href="/case" className="text-primary hover:underline">
-            Case
+          <Link href="/referenser" className="text-primary hover:underline">
+            Referenser
           </Link>{" "}
-          <span className="text-fg/50">/</span> Teknisk översikt
+          <span className="text-fg/50">/</span> Referens
         </p>
 
         <h1 className="mt-2 text-3xl font-semibold tracking-tight">
-          {c.title} – teknisk översikt
+          {c.title}
         </h1>
 
         <p className="mt-3 text-fg/70">{c.overviewIntro ?? c.excerpt}</p>
       </header>
 
       {c.coverImage ? (
-        <div className="mt-8 overflow-hidden rounded-2xl border border-fg/10">
+        <div className="mt-8 overflow-hidden rounded-2xl border border-border">
           <Image
             src={c.coverImage}
             alt={c.title}
-            className="w-full h-auto"
+            className="h-auto w-full"
             priority
             width={1200}
             height={600}
@@ -139,8 +132,8 @@ export default async function CaseSlugPage({
       {c.stack?.length || c.principles?.length ? (
         <section className="mt-10 grid gap-6 md:grid-cols-2">
           {c.stack?.length ? (
-            <div className="rounded-2xl border border-fg/10 bg-bg p-6">
-              <h2 className="text-base font-semibold">Stack</h2>
+            <div className="rounded-2xl border border-border bg-bg p-6">
+              <h2 className="text-base font-semibold">Utförande</h2>
               <ul className="mt-3 space-y-1 text-sm text-fg/70">
                 {c.stack.map((item) => (
                   <li key={item}>{item}</li>
@@ -150,8 +143,8 @@ export default async function CaseSlugPage({
           ) : null}
 
           {c.principles?.length ? (
-            <div className="rounded-2xl border border-fg/10 bg-bg p-6">
-              <h2 className="text-base font-semibold">Designprinciper</h2>
+            <div className="rounded-2xl border border-border bg-bg p-6">
+              <h2 className="text-base font-semibold">Vår metod</h2>
               <ul className="mt-3 space-y-1 text-sm text-fg/70">
                 {c.principles.map((item) => (
                   <li key={item}>{item}</li>
@@ -163,8 +156,8 @@ export default async function CaseSlugPage({
       ) : null}
 
       {c.structureText ? (
-        <section className="mt-6 rounded-2xl border border-fg/10 bg-bg p-6">
-          <h2 className="text-base font-semibold">Struktur</h2>
+        <section className="mt-6 rounded-2xl border border-border bg-bg p-6">
+          <h2 className="text-base font-semibold">Beskrivning</h2>
           <p className="mt-2 text-sm text-fg/70">{c.structureText}</p>
 
           {c.links?.length ? (
@@ -180,7 +173,7 @@ export default async function CaseSlugPage({
                     className={
                       l.href === c.externalUrl
                         ? "inline-flex items-center rounded-xl bg-primary px-4 py-2 text-sm font-medium text-white hover:opacity-90"
-                        : "inline-flex items-center rounded-xl border border-fg/15 px-4 py-2 text-sm font-medium text-fg hover:bg-fg/5"
+                        : "inline-flex items-center rounded-xl border border-border px-4 py-2 text-sm font-medium text-fg hover:bg-fg/5"
                     }
                   >
                     {l.label}
@@ -189,7 +182,7 @@ export default async function CaseSlugPage({
                   <Link
                     key={l.href}
                     href={l.href}
-                    className="inline-flex items-center rounded-xl border border-fg/15 px-4 py-2 text-sm font-medium text-fg hover:bg-fg/5"
+                    className="inline-flex items-center rounded-xl border border-border px-4 py-2 text-sm font-medium text-fg hover:bg-fg/5"
                   >
                     {l.label}
                   </Link>
@@ -198,9 +191,9 @@ export default async function CaseSlugPage({
             </div>
           ) : null}
         </section>
-      ) : (
-        <section className="mt-6 rounded-2xl border border-fg/10 bg-bg p-6">
-          <h2 className="text-base font-semibold">Länkar</h2>
+      ) : c.externalUrl ? (
+        <section className="mt-6 rounded-2xl border border-border bg-bg p-6">
+          <h2 className="text-base font-semibold">Länk</h2>
           <div className="mt-4 flex flex-wrap gap-3">
             <a
               href={c.externalUrl}
@@ -208,24 +201,23 @@ export default async function CaseSlugPage({
               rel="noopener noreferrer"
               className="inline-flex items-center rounded-xl bg-primary px-4 py-2 text-sm font-medium text-white hover:opacity-90"
             >
-              Besök sajten →
+              Läs mer →
             </a>
           </div>
         </section>
-      )}
+      ) : null}
 
-      <section className="mt-10 rounded-2xl border border-fg/10 bg-primary/8 p-6">
-        <h2 className="text-base font-semibold">Nästa steg</h2>
+      <section className="mt-10 rounded-2xl border border-border bg-primary/10 p-6">
+        <h2 className="text-base font-semibold">Vill du ha offert?</h2>
         <p className="mt-2 text-sm text-fg/70">
-          Vill du ha en liknande struktur för ditt företag (snabb, skalbar och
-          SEO-vänlig)? Hör av dig så tar vi fram ett upplägg.
+          Hör av dig så tittar vi på ditt behov och återkommer med nästa steg.
         </p>
         <div className="mt-4">
           <Link
             href="/kontakt"
             className="inline-flex items-center rounded-xl bg-primary px-4 py-2 text-sm font-medium text-white hover:opacity-90"
           >
-            Kontakta Media3d →
+            Kontakta oss →
           </Link>
         </div>
       </section>

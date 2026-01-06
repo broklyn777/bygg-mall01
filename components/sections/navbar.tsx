@@ -8,8 +8,9 @@ import { cn } from "@/lib/utils";
 
 const navItems = [
   { href: "/", label: "Start" },
-  { href: "/case", label: "Case" },
-  { href: "/om", label: "Om" },
+  { href: "/tjanster", label: "Tjänster" },
+  { href: "/om-oss", label: "Om oss" },
+  { href: "/referenser", label: "Referenser" },
   { href: "/kontakt", label: "Kontakt" },
   { href: "/fargsystem", label: "Färgsystem" },
 ];
@@ -18,22 +19,21 @@ export function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = React.useState(false);
 
-  // stäng mobilmeny vid navigering
   React.useEffect(() => {
     setOpen(false);
   }, [pathname]);
 
   return (
-    <header className="sticky top-0 z-50 bg-bg/90 backdrop-blur border-b border-fg/8">
+    <header className="sticky top-0 z-50 border-b border-border bg-bg/90 backdrop-blur">
       <div className="mx-auto max-w-6xl px-6">
         <div className="flex h-16 items-center justify-between">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2">
             <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/10 text-primary font-semibold">
-              W
+              R
             </span>
             <span className="text-sm font-semibold tracking-tight">
-              WebMall
+              Rör &amp; Värme
             </span>
           </Link>
 
@@ -58,8 +58,9 @@ export function Navbar() {
 
           {/* Desktop actions */}
           <div className="hidden items-center gap-2 md:flex">
-            <Button variant="ghost">Logga in</Button>
-            <Button>Kontakta oss</Button>
+            <Link href="/kontakt">
+              <Button>Kontakta oss</Button>
+            </Link>
           </div>
 
           {/* Mobile hamburger */}
@@ -67,7 +68,7 @@ export function Navbar() {
             aria-label="Öppna meny"
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-xl border border-fg/15 bg-bg/70"
+            className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-bg/70"
           >
             <span className="sr-only">Meny</span>
             <div className="relative h-4 w-4">
@@ -96,7 +97,7 @@ export function Navbar() {
 
       {/* Mobile menu panel */}
       {open && (
-        <div className="md:hidden border-t border-fg/8 bg-bg">
+        <div className="md:hidden border-t border-border bg-bg">
           <div className="mx-auto max-w-6xl px-6 py-4">
             <nav className="flex flex-col gap-1">
               {navItems.map((item) => {
@@ -119,10 +120,9 @@ export function Navbar() {
             </nav>
 
             <div className="mt-4 grid gap-2">
-              <Button variant="secondary" className="w-full">
-                Logga in
-              </Button>
-              <Button className="w-full">Kontakta oss</Button>
+              <Link href="/kontakt" className="w-full">
+                <Button className="w-full">Kontakta oss</Button>
+              </Link>
             </div>
           </div>
         </div>
